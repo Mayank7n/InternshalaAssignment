@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --bs-primary: #6366f1;
+  --bs-success: #10b981;
+  --bs-info: #3b82f6;
+  --bs-warning: #f59e0b;
+  --bs-danger: #ef4444;
+  --bs-secondary: #6b7280;
+
+  --bs-primary-rgb: 99, 102, 241;
+  --bs-success-rgb: 16, 185, 129;
+  --bs-info-rgb: 59, 130, 246;
+  --bs-warning-rgb: 245, 158, 11;
+  --bs-danger-rgb: 239, 68, 68;
+  --bs-secondary-rgb: 107, 114, 128;
+
+  --bs-link-color: #6366f1;
+  --bs-link-hover-color: #4f46e5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-bg {
+  background:
+    radial-gradient(1200px 500px at 10% -20%, rgba(13, 110, 253, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(111, 66, 193, 0.18), transparent 55%),
+    linear-gradient(180deg, #f8fafc 0%, #f3f4f6 60%, #eef2ff 100%);
+}
+
+.card-soft {
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  border-radius: 16px !important;
+}
+
+.btn-soft {
+  border-radius: 12px !important;
+}
+
+.text-muted-2 {
+  color: rgba(15, 23, 42, 0.62) !important;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+.bg-gradient-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(5, 150, 105, 0.10), transparent 55%),
+    radial-gradient(circle at 80% 20%, rgba(17, 24, 39, 0.06), transparent 55%),
+    radial-gradient(circle at 40% 40%, rgba(5, 150, 105, 0.08), transparent 60%);
+  z-index: 0;
+}
+
+.bg-gradient-primary > * {
+  position: relative;
+  z-index: 1;
+}
+
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #6366f1 0%, #111827 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.10);
+  transition: all 0.3s ease;
+}
+
+.feature-icon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.18);
+}
+
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14) !important;
+}
+
+.btn-lg {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.p-md-7 {
+  padding: 3rem !important;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.form-control, .form-select {
+  border-radius: 12px;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.20);
+}
+
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #6366f1;
+  border: 1px solid rgba(99, 102, 241, 0.22);
+}
+
+.btn-primary:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.list-group-item {
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-dark {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.10);
+}
+
+.spinner-border {
+  border-color: #111827;
+  border-right-color: transparent;
+}
